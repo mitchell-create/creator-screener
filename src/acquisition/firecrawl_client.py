@@ -14,7 +14,7 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-_FIRECRAWL_BASE = "https://api.firecrawl.dev/v1"
+_FIRECRAWL_BASE = "https://api.firecrawl.dev/v2"
 _TIMEOUT = 30.0
 
 
@@ -132,6 +132,8 @@ class FirecrawlScraper:
                     "url": url,
                     "formats": ["markdown"],
                     "waitFor": 3000,  # Wait for JS rendering
+                    # v1 defaulted maxAge to 0 (no cache); v2 defaults to 2 days.
+                    "maxAge": 0,
                 },
             )
             resp.raise_for_status()
